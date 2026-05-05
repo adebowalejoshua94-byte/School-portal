@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deegee School Portal</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+    }
+    .box {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin: 50px auto;
+      width: 300px;
+      border-radius: 10px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      width: 90%;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #00c6ff;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box" id="loginBox">
+  <h2>Deegee Portal Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard"></div>
+
+<script>
+const students = [
+  { username: "adeola_tunde", password: "123456", name: "Adeola Tunde Michael", class: "JSS1" },
+  { username: "okafor_chinedu", password: "123456", name: "Okafor Chinedu James", class: "JSS2" },
+  { username: "balogun_sade", password: "123456", name: "Balogun Sade Grace", class: "JSS3" },
+  { username: "ibrahim_musa", password: "123456", name: "Ibrahim Musa Daniel", class: "SS1" },
+  { username: "johnson_favour", password: "123456", name: "Johnson Favour Peace", class: "SS2" },
+  { username: "ogunleye_kemi", password: "123456", name: "Ogunleye Kemi Esther", class: "SS3" },
+  { username: "abdulrahman_yusuf", password: "123456", name: "Abdulrahman Yusuf Ali", class: "JSS1" },
+  { username: "nwachukwu_emeka", password: "123456", name: "Nwachukwu Emeka Paul", class: "SS1" },
+  { username: "olatunji_bola", password: "123456", name: "Olatunji Bola Mercy", class: "JSS2" },
+  { username: "eke_chiamaka", password: "123456", name: "Eke Chiamaka Rose", class: "SS2" }
+];
+
+const teachers = [{ username: "teacher1", password: "123456" }];
+const admins = [{ username: "admin", password: "admin123" }];
+
+function login() {
+  let u = document.getElementById("username").value;
+  let p = document.getElementById("password").value;
+
+  let student = students.find(s => s.username === u && s.password === p);
+  if (student) {
+    showStudent(student);
+    return;
+  }
+
+  let teacher = teachers.find(t => t.username === u && t.password === p);
+  if (teacher) {
+    document.getElementById("dashboard").innerHTML =
+      "<h2>Teacher Panel</h2><p>Upload Results (Demo)</p>";
+    return;
+  }
+
+  let admin = admins.find(a => a.username === u && a.password === p);
+  if (admin) {
+    document.getElementById("dashboard").innerHTML =
+      "<h2>Admin Panel</h2><p>Manage Students & Classes</p>";
+    return;
+  }
+
+  alert("Invalid login");
+}
+
+function showStudent(student) {
+  let html = `<h2>${student.name}</h2>
+              <p>Class: ${student.class}</p>
+              <h3>Results</h3>
+              <ul>
+                <li>Math: 75</li>
+                <li>English: 80</li>
+                <li>Biology: 68</li>
+                <li>Chemistry: 72</li>
+              </ul>`;
+  document.getElementById("dashboard").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
